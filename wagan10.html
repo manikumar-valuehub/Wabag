@@ -5,113 +5,93 @@
 <title>Project Enquiry Form</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-/* ================= BACKGROUND ================= */
+/* ===========================
+   PAGE BACKGROUND
+=========================== */
 body {
     margin: 0;
     font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1509395176047-4a66953fd231");
+    background-size: cover;
+    background-position: center;
     min-height: 100vh;
-    background: url("https://images.unsplash.com/photo-1509395176047-4a66953fd231")
-        center / cover no-repeat fixed;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 40px 15px;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,0.55),
-        rgba(0,0,0,0.8)
-    );
-    z-index: 0;
-}
-
-/* ================= CONTAINER ================= */
-.container {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    max-width: 950px;
+/* ===========================
+   GLASS FORM CARD
+=========================== */
+.overlay-card {
     width: 100%;
-    background: rgba(255,255,255,0.42);
-    backdrop-filter: blur(22px);
-    border-radius: 26px;
-    overflow: hidden;
-    box-shadow: 0 40px 90px rgba(0,0,0,0.6);
+    max-width: 620px;                /* 🔽 reduced width */
+    background: rgba(255,255,255,0.88); /* 🔽 opacity */
+    backdrop-filter: blur(10px);
+    border-radius: 22px 8px 22px 8px;
+    padding: 38px;
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.35),
+        0 0 0 1px rgba(255,255,255,0.35);
+    border-top: 5px solid #2c5364;
 }
 
-/* ================= LEFT PANEL ================= */
-.left-panel {
-    background: linear-gradient(180deg, #0f3c46, #1e5b6b);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
+/* ===========================
+   LOGO
+=========================== */
+.logo {
+    text-align: center;
+    margin-bottom: 14px;
+}
+.logo img {
+    height: 58px;
 }
 
-.left-panel img {
-    max-width: 150px;
-}
-
-/* ================= FORM PANEL ================= */
-.form-panel {
-    padding: 40px;
-}
-
+/* ===========================
+   TITLE
+=========================== */
 h2 {
     text-align: center;
-    margin-bottom: 25px;
-    color: #0f2f36;
+    color: #203a43;
+    margin-bottom: 30px;
+    font-size: 24px;
+    letter-spacing: 0.4px;
 }
 
-/* ================= SECTION HEADER ================= */
-.section-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 15px 0 18px;
-    padding-left: 12px;
-    border-left: 5px solid #2c5364;
-    color: #0f2f36;
-}
-
-/* ================= GRID (FIXED SPACING) ================= */
+/* ===========================
+   GRID
+=========================== */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    column-gap: 26px;  /* ⭐ FIX */
-    row-gap: 18px;
-    margin-bottom: 10px;
+    gap: 26px 30px;
 }
 
 .full {
     grid-column: span 2;
 }
 
-/* ================= INPUTS ================= */
+/* ===========================
+   LABELS & INPUTS
+=========================== */
 label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     margin-bottom: 6px;
     display: block;
-    color: #0f2f36;
+    color: #203a43;
 }
 
 input, select, textarea {
     width: 100%;
     padding: 13px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(0,0,0,0.2);
-    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    border: 1px solid #d0d0d0;
     font-size: 14px;
+    background: rgba(255,255,255,0.95);
 }
 
 textarea {
@@ -121,62 +101,50 @@ textarea {
 input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: #2c5364;
-    box-shadow: 0 0 0 3px rgba(44,83,100,0.25);
+    box-shadow: 0 0 0 2px rgba(44,83,100,0.2);
 }
 
-/* ================= STEPS ================= */
-.step {
-    display: none;
-}
-
-.step.active {
-    display: block;
-}
-
-/* ================= BUTTONS ================= */
-.buttons {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30px;
-    gap: 20px;
-}
-
-button {
-    padding: 14px 32px;
-    border: none;
-    border-radius: 18px;
-    font-size: 15px;
+/* ===========================
+   SECTION HEADERS
+=========================== */
+.section-title {
+    margin: 32px 0 18px;
+    font-size: 16px;
     font-weight: 700;
-    cursor: pointer;
+    color: #203a43;
+    border-left: 5px solid #2c5364;
+    padding-left: 10px;
 }
 
-.next-btn {
-    background: linear-gradient(135deg, #203a43, #2c5364);
-    color: #fff;
-}
-
-.back-btn {
-    background: rgba(0,0,0,0.15);
-}
-
+/* ===========================
+   SUBMIT BUTTON
+=========================== */
 .submit-btn {
-    margin-top: 20px;
     width: 100%;
+    margin-top: 35px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
     background: linear-gradient(135deg, #203a43, #2c5364);
     color: #fff;
-    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
 }
 
-/* ================= MOBILE ================= */
-@media(max-width: 768px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
+.submit-btn:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transform: translateY(-1px);
+}
 
+/* ===========================
+   MOBILE
+=========================== */
+@media(max-width: 768px) {
     .form-grid {
         grid-template-columns: 1fr;
     }
-
     .full {
         grid-column: span 1;
     }
@@ -186,93 +154,153 @@ button {
 
 <body>
 
-<div class="container">
+<div class="overlay-card">
 
-<!-- LEFT LOGO -->
-<div class="left-panel">
+<!-- LOGO -->
+<div class="logo">
     <img src="https://va1765857408671.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068Ka00000QmmJm&operationContext=DELIVERY&contentId=05TKa00001ym055&page=0&d=/a/Ka000000y7bu/F.k346CmQvVURAwqV0ZRdVtkV.FSYCjjz.6GwPOZxbw&oid=00DKa00000YDA5y&dpt=null&viewId=">
- 
 </div>
 
-<!-- FORM -->
-<div class="form-panel">
 <h2>Project Enquiry Form</h2>
 
-<form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DKa00000YDA5y" method="POST">
+<!-- SALESFORCE WEB-TO-LEAD FORM -->
+<form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DKa00000YDA5y"
+      method="POST">
 
 <input type="hidden" name="oid" value="00DKa00000YDA5y">
 <input type="hidden" name="retURL" value="https://vh-india.github.io/demo/index.html">
 
-<!-- STEP 1 -->
-<div class="step active">
-    <div class="section-title">Contact Details</div>
-    <div class="form-grid">
-        <div><label>First Name</label><input name="first_name"></div>
-        <div><label>Last Name</label><input name="last_name"></div>
-        <div><label>Email</label><input type="email" name="email"></div>
-        <div><label>Phone</label><input name="phone"></div>
-        <div class="full"><label>Company</label><input name="company"></div>
+<!-- CONTACT DETAILS -->
+<div class="section-title">Contact Details</div>
+<div class="form-grid">
+
+    <div>
+        <label>First Name</label>
+        <input type="text" name="first_name">
     </div>
-    <div class="buttons">
-        <span></span>
-        <button type="button" class="next-btn" onclick="nextStep()">Next</button>
+
+    <div>
+        <label>Last Name</label>
+        <input type="text" name="last_name">
     </div>
+
+    <div>
+        <label>Email</label>
+        <input type="email" name="email">
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input type="tel" name="phone">
+    </div>
+
+    <div class="full">
+        <label>Company</label>
+        <input type="text" name="company">
+    </div>
+
 </div>
 
-<!-- STEP 2 -->
-<div class="step">
-    <div class="section-title">Project Details</div>
-    <div class="form-grid">
-        <div><label>Product Interest</label><select name="00NKa00000i6aph"><option></option><option>Products</option><option>Services</option></select></div>
-        <div><label>Project Type</label><select name="00NKa00000e4zJt"><option></option><option>Desalination</option><option>Water Treatment</option><option>EPC General</option></select></div>
-        <div><label>Project Geography</label><select name="00NKa00000e4zK8"><option></option><option>India</option><option>Middle East</option><option>Europe</option></select></div>
-        <div><label>Estimated Value</label><input type="number" name="00NKa00000e4zJy"></div>
-        <div><label>Bid Decision</label><select name="00NKa00000e4zKI"><option></option><option>Pending</option><option>Bid</option><option>No-Bid</option></select></div>
-        <div><label>Bid Deadline</label><input name="00NKa00000e4zK3" placeholder="MM/DD/YEAR"></div>
-        <div class="full"><label>Product Scope Summary</label><textarea name="00NKa00000e4zKD"></textarea></div>
+<!-- PROJECT DETAILS -->
+<div class="section-title">Project Details</div>
+<div class="form-grid">
+
+    <div>
+        <label>Product Interest</label>
+        <select name="00NKa00000i6aph">
+            <option value="">-- Select --</option>
+            <option>Products</option>
+            <option>Services</option>
+            <option>Support</option>
+            <option>Consulting</option>
+            <option>Compliance</option>
+        </select>
     </div>
-    <div class="buttons">
-        <button type="button" class="back-btn" onclick="prevStep()">Back</button>
-        <button type="button" class="next-btn" onclick="nextStep()">Next</button>
+
+    <div>
+        <label>Project Type</label>
+        <select name="00NKa00000e4zJt">
+            <option value="">-- Select --</option>
+            <option>Desalination</option>
+            <option>Water Treatment</option>
+            <option>EPC General</option>
+        </select>
     </div>
+
+    <div>
+        <label>Project Geography</label>
+        <select name="00NKa00000e4zK8">
+            <option value="">-- Select --</option>
+            <option>India</option>
+            <option>Middle East</option>
+            <option>Europe</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Estimated Project Value</label>
+        <input type="number" name="00NKa00000e4zJy">
+    </div>
+
+    <div>
+        <label>Bid Decision</label>
+        <select name="00NKa00000e4zKI">
+            <option value="">-- Select --</option>
+            <option>Pending</option>
+            <option>Bid</option>
+            <option>No-Bid</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Bid Deadline</label>
+        <input type="text" name="00NKa00000e4zK3" placeholder="MM/DD/YEAR">
+    </div>
+
+    <div class="full">
+        <label>Project Scope Summary</label>
+        <textarea name="00NKa00000e4zKD" rows="3"></textarea>
+    </div>
+
 </div>
 
-<!-- STEP 3 -->
-<div class="step">
-    <div class="section-title">Address Details</div>
-    <div class="form-grid">
-        <div class="full"><label>Street</label><textarea name="street"></textarea></div>
-        <div><label>City</label><input name="city"></div>
-        <div><label>State</label><input name="state"></div>
-        <div><label>Country</label><input name="country"></div>
-        <div><label>Postal Code</label><input name="zip"></div>
+<!-- ADDRESS -->
+<div class="section-title">Address Details</div>
+<div class="form-grid">
+
+    <div class="full">
+        <label>Street</label>
+        <textarea name="street" rows="2"></textarea>
     </div>
-    <div class="buttons">
-        <button type="button" class="back-btn" onclick="prevStep()">Back</button>
+
+    <div>
+        <label>City</label>
+        <input type="text" name="city">
     </div>
-    <button class="submit-btn">Submit Project Enquiry</button>
+
+    <div>
+        <label>State / Province</label>
+        <input type="text" name="state">
+    </div>
+
+    <div>
+        <label>Country</label>
+        <input type="text" name="country">
+    </div>
+
+    <div>
+        <label>Postal Code</label>
+        <input type="text" name="zip">
+    </div>
+
 </div>
+
+<button type="submit" class="submit-btn">
+    Submit Project Enquiry
+</button>
 
 </form>
 </div>
-</div>
-
-<script>
-let currentStep = 0;
-const steps = document.querySelectorAll(".step");
-
-function showStep(i) {
-    steps.forEach((s, index) => s.classList.toggle("active", index === i));
-}
-function nextStep() {
-    if (currentStep < steps.length - 1) currentStep++;
-    showStep(currentStep);
-}
-function prevStep() {
-    if (currentStep > 0) currentStep--;
-    showStep(currentStep);
-}
-</script>
 
 </body>
 </html>
